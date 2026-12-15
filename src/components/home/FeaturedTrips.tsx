@@ -6,6 +6,13 @@ import { useI18n } from "@/i18n/LanguageProvider";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TripCard } from "@/components/ui/TripCard";
+import type { TripId } from "@/types";
+
+const tripSlugs: Record<TripId, string> = {
+  mzab: "mzab-heritage-days",
+  tassili: "tassili-plateau-walk",
+  djurdjura: "djurdjura-ridge-days",
+};
 
 export function FeaturedTrips() {
   const { locale, t } = useI18n();
@@ -25,7 +32,7 @@ export function FeaturedTrips() {
           {trips.map((trip, index) => (
             <Reveal key={trip.id} delay={index * 80} className="h-full">
               <TripCard
-                href={`/journeys/${trip.id}`}
+                href={`/trips/${tripSlugs[trip.id]}`}
                 image={trip.image}
                 position={trip.position}
                 copy={t.trips.items[trip.id]}
