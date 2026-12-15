@@ -358,6 +358,63 @@ function revalidatePackages(slug?: string) {
   if (slug) revalidatePath(`/packages/${slug}`);
 }
 
+const PACKAGE_LINE_KINDS = [
+  "lodging",
+  "transport",
+  "meals",
+  "guide",
+  "activity",
+] as const;
+
+function readPackageLines(formData: FormData) {
+  const lines: Array<{
+    code: string;
+    kind: PackageItemKind;
+    name: ReturnType<typeof readLocalized>;
+    description: ReturnType<typeof readLocalized>;
+    priceDzd: number;
+    carbonKg: number;
+    sortOrder: number;
+  }> = [];
+
+  PACKAGE_LINE_KINDS.forEach((kind, index) => {
+    const enabled = formData.get(`line_${kind}_enabled`) === "on";
+    if (!enabled) return;
+
+    const label = String(formData.get(`line_${kind}_name`) || "").trim();
+    const priceDzd = Number(formData.get(`line_${kind}_priceDzd`) || 0);
+    const carbonKg = Number(formData.get(`line_${kind}_carbonKg`) || 0);
+    const localizedName = {
+      en: label || kind,
+      fr: label || kind,
+      ar: label || kind,
+    };
+    const descriptionText = String(formData.get(`line_${kind}_description`) || "").trim();
+    const localizedDescription = {
+      en: descriptionText || localizedName.en,
+      fr: descriptionText || localizedName.fr,
+      ar: descriptionText || localizedName.ar,
+    };
+
+    z.object({
+      priceDzd: z.number().min(0),
+      name: z.string().min(1),
+    }).parse({ priceDzd, name: localizedName.en });
+
+    lines.push({
+      code: kind,
+      kind,
+      name: localizedName,
+      description: localizedDescription,
+      priceDzd,
+      carbonKg,
+      sortOrder: index + 1,
+    });
+  });
+
+  return lines;
+}
+
 export async function upsertTourPackage(formData: FormData) {
   await requireAdmin();
   const id = String(formData.get("id") || "");
@@ -396,10 +453,31 @@ export async function upsertTourPackage(formData: FormData) {
     longDescription: readLocalized(formData, "longDescription"),
   });
 
+  const lines = !id && formData.get("withPricedLines") === "1" ? readPackageLines(formData) : [];
+
   if (id) {
     await prisma.tourPackage.update({ where: { id }, data });
   } else {
-    await prisma.tourPackage.create({ data });
+    await prisma.tourPackage.create({
+      data: {
+        ...data,
+        items: lines.length
+          ? {
+              create: lines.map((line) => ({
+                code: line.code,
+                kind: line.kind,
+                name: asJson(line.name),
+                description: asJson(line.description),
+                priceDzd: line.priceDzd,
+                carbonKg: line.carbonKg,
+                includedByDefault: true,
+                removable: true,
+                sortOrder: line.sortOrder,
+              })),
+            }
+          : undefined,
+      },
+    });
   }
   revalidatePackages(slug);
 }

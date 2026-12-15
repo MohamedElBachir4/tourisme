@@ -109,7 +109,12 @@ export function PackageAdmin({ items }: { items: PackageRow[] }) {
 
       {items.length === 0 ? <AdminEmptyState message={copy.emptyList} /> : null}
 
-      {items.map((pkg) => (
+      {items.map((pkg) => {
+        const totalPrice = pkg.items.reduce(
+          (sum, item) => sum + Number(item.priceDzd),
+          0,
+        );
+        return (
         <article key={pkg.id} className="rounded-[1.35rem] border border-forest/10 bg-white p-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
@@ -120,8 +125,7 @@ export function PackageAdmin({ items }: { items: PackageRow[] }) {
                 {pickLocalized(pkg.name as never, locale)}
               </h3>
               <p className="mt-1 text-sm text-charcoal/65">
-                {pkg.durationDays}d · {Number(pkg.distanceKm)} km ·{" "}
-                {pkg.published ? copy.published : "—"}
+                {pkg.durationDays}d · {Number(pkg.distanceKm)} km · {totalPrice.toLocaleString()} DZD
               </p>
             </div>
             <DeleteButton
@@ -353,7 +357,8 @@ export function PackageAdmin({ items }: { items: PackageRow[] }) {
             )}
           </div>
         </article>
-      ))}
+        );
+      })}
 
       <AdminCreateModal
         open={createOpen}
@@ -367,6 +372,7 @@ export function PackageAdmin({ items }: { items: PackageRow[] }) {
             setCreateOpen(false);
           }}
         >
+          <input type="hidden" name="withPricedLines" value="1" />
           <Field label={copy.region}>
             <select name="region" defaultValue="north" className={inputClassName}>
               <option value="north">{copy.regionNorth}</option>
@@ -410,6 +416,66 @@ export function PackageAdmin({ items }: { items: PackageRow[] }) {
             rows={5}
             required
           />
+
+          <fieldset className="rounded-2xl border border-forest/10 bg-beige/40 p-4">
+            <legend className="px-1 text-sm font-medium text-forest">
+              {copy.pricedElementsTitle}
+            </legend>
+            <p className="mb-4 text-xs text-charcoal/65">{copy.pricedElementsHint}</p>
+            <div className="space-y-4">
+              {KIND_OPTIONS.map((kind) => (
+                <div
+                  key={kind}
+                  className="rounded-2xl border border-forest/10 bg-white p-4"
+                >
+                  <p className="mb-3 text-sm font-medium text-pine">{kindLabel(kind)}</p>
+                  <div className="mb-3">
+                    <ToggleField
+                      name={`line_${kind}_enabled`}
+                      label={copy.enableElement}
+                      defaultChecked
+                    />
+                  </div>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <Field label={copy.elementName}>
+                      <input
+                        name={`line_${kind}_name`}
+                        defaultValue={kindLabel(kind)}
+                        className={inputClassName}
+                      />
+                    </Field>
+                    <Field label={copy.priceDzd}>
+                      <input
+                        name={`line_${kind}_priceDzd`}
+                        type="number"
+                        min={0}
+                        defaultValue={0}
+                        className={inputClassName}
+                      />
+                    </Field>
+                    <Field label={copy.carbonKg}>
+                      <input
+                        name={`line_${kind}_carbonKg`}
+                        type="number"
+                        min={0}
+                        step="0.1"
+                        defaultValue={0}
+                        className={inputClassName}
+                      />
+                    </Field>
+                    <Field label={copy.shortDescription}>
+                      <input
+                        name={`line_${kind}_description`}
+                        defaultValue={kindLabel(kind)}
+                        className={inputClassName}
+                      />
+                    </Field>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </fieldset>
+
           <ToggleField name="published" label={copy.published} defaultChecked />
           <SubmitButton>{copy.create}</SubmitButton>
         </form>

@@ -73,6 +73,10 @@ export type AdminFormCopy = {
   emptyList: string;
   editDetails: string;
   close: string;
+  pricedElementsTitle: string;
+  pricedElementsHint: string;
+  enableElement: string;
+  elementName: string;
 };
 
 const en: AdminFormCopy = {
@@ -148,6 +152,11 @@ const en: AdminFormCopy = {
   emptyList: "Nothing here yet. Create the first item.",
   editDetails: "Edit details",
   close: "Close",
+  pricedElementsTitle: "Package elements & prices",
+  pricedElementsHint:
+    "Set a price for each element the visitor can keep or remove. Only enabled elements are added to the package.",
+  enableElement: "Include this element",
+  elementName: "Element name",
 };
 
 const fr: AdminFormCopy = {
@@ -223,6 +232,11 @@ const fr: AdminFormCopy = {
   emptyList: "Rien ici pour l’instant. Créez le premier élément.",
   editDetails: "Modifier les détails",
   close: "Fermer",
+  pricedElementsTitle: "Éléments du forfait et prix",
+  pricedElementsHint:
+    "Définissez un prix pour chaque élément que le visiteur peut garder ou retirer. Seuls les éléments activés sont ajoutés.",
+  enableElement: "Inclure cet élément",
+  elementName: "Nom de l’élément",
 };
 
 const ar: AdminFormCopy = {
@@ -298,6 +312,11 @@ const ar: AdminFormCopy = {
   emptyList: "لا يوجد شيء بعد. أنشئ العنصر الأول.",
   editDetails: "تعديل التفاصيل",
   close: "إغلاق",
+  pricedElementsTitle: "عناصر الباقة والأسعار",
+  pricedElementsHint:
+    "حدّد سعر كل عنصر يمكن للزبون إبقاؤه أو إزالته. تُضاف فقط العناصر المفعّلة إلى الباقة.",
+  enableElement: "تضمين هذا العنصر",
+  elementName: "اسم العنصر",
 };
 
 export const adminFormCopy: Record<Locale, AdminFormCopy> = { en, fr, ar };
