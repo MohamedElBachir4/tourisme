@@ -70,6 +70,7 @@ function HeaderChrome({ pathname }: HeaderChromeProps) {
     { href: "/about", label: t.nav.about },
     { href: "/destinations", label: t.nav.destinations },
     { href: "/trips", label: t.nav.trips },
+    { href: "/packages", label: t.nav.packages },
     { href: "/plan", label: t.nav.plan },
     { href: "/carbon", label: t.nav.carbon },
     { href: "/contact", label: t.nav.contact },

@@ -38,6 +38,14 @@ export const carbonSchema = z.object({
   passengers: z.number().int().min(1).max(100),
 });
 
+export const packageReviewSchema = z.object({
+  packageId: z.string().trim().min(1),
+  authorName: z.string().trim().min(2).max(80),
+  rating: z.number().int().min(1).max(5),
+  comment: z.string().trim().min(8).max(2000),
+});
+
 export type ContactInput = z.infer<typeof contactSchema>;
 export type BookingInput = z.infer<typeof bookingSchema>;
 export type CarbonInput = z.infer<typeof carbonSchema>;
+export type PackageReviewInput = z.infer<typeof packageReviewSchema>;

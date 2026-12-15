@@ -9,6 +9,7 @@ export function AdminPageTitle({
   section:
     | "destinations"
     | "trips"
+    | "packages"
     | "accommodations"
     | "activities"
     | "transport"

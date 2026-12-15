@@ -211,3 +211,24 @@ export async function listDestinationOptions() {
     orderBy: { sortOrder: "asc" },
   });
 }
+
+export async function listPackagesAdmin(query = "", page = 1) {
+  if (!hasDatabaseUrl()) return { items: [], total: 0, pageSize: PAGE_SIZE };
+  const where: Prisma.TourPackageWhereInput = query
+    ? { slug: { contains: query, mode: "insensitive" } }
+    : {};
+  const [items, total] = await Promise.all([
+    prisma.tourPackage.findMany({
+      where,
+      include: {
+        items: { orderBy: { sortOrder: "asc" } },
+        reviews: { orderBy: { createdAt: "desc" }, take: 30 },
+      },
+      orderBy: { sortOrder: "asc" },
+      skip: (page - 1) * PAGE_SIZE,
+      take: PAGE_SIZE,
+    }),
+    prisma.tourPackage.count({ where }),
+  ]);
+  return { items, total, pageSize: PAGE_SIZE };
+}

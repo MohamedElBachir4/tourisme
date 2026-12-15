@@ -149,3 +149,53 @@ export type PlannerPayload = {
     total: number;
   };
 };
+
+export type PackageRegion = "north" | "east" | "south";
+
+export type PackageItemKind =
+  | "lodging"
+  | "transport"
+  | "meals"
+  | "guide"
+  | "activity";
+
+export type PackageItem = {
+  id: string;
+  package_id: string;
+  code: string;
+  kind: PackageItemKind;
+  name: LocalizedString;
+  description: LocalizedString;
+  price_dzd: number;
+  carbon_kg: number;
+  included_by_default: boolean;
+  removable: boolean;
+  sort_order: number;
+};
+
+export type PackageReview = {
+  id: string;
+  package_id: string;
+  author_name: string;
+  rating: number;
+  comment: string;
+  approved: boolean;
+  created_at: string;
+};
+
+export type TourPackage = {
+  id: string;
+  slug: string;
+  region: PackageRegion;
+  region_label: LocalizedString;
+  name: LocalizedString;
+  description: LocalizedString;
+  long_description: LocalizedString;
+  duration_days: number;
+  image_url: string;
+  distance_km: number;
+  published: boolean;
+  sort_order: number;
+  items?: PackageItem[];
+  reviews?: PackageReview[];
+};

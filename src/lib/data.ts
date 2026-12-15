@@ -1,3 +1,4 @@
+import { seedPackages } from "@/data/packages";
 import {
   seedAccommodations,
   seedActivities,
@@ -11,6 +12,7 @@ import {
   mapActivity,
   mapDestination,
   mapEmissionFactor,
+  mapTourPackage,
   mapTransport,
   mapTrip,
 } from "@/lib/mappers";
@@ -20,6 +22,7 @@ import type {
   Activity,
   Destination,
   EmissionFactorView,
+  TourPackage,
   TransportOption,
   Trip,
 } from "@/types/database";
@@ -206,5 +209,65 @@ export async function getEmissionFactors(): Promise<EmissionFactorView[]> {
         active: true,
         sort_order: index + 1,
       }));
+  }
+}
+
+function cloneSeedPackage(pkg: (typeof seedPackages)[number]): TourPackage {
+  return {
+    ...pkg,
+    items: pkg.items.map((item) => ({ ...item })),
+    reviews: pkg.reviews.map((review) => ({ ...review })),
+  };
+}
+
+export async function getPackages(): Promise<TourPackage[]> {
+  if (!hasDatabaseUrl()) {
+    return seedPackages.map(cloneSeedPackage);
+  }
+
+  try {
+    const rows = await prisma.tourPackage.findMany({
+      where: { published: true },
+      include: {
+        items: { orderBy: { sortOrder: "asc" } },
+        reviews: {
+          where: { approved: true },
+          orderBy: { createdAt: "desc" },
+          take: 40,
+        },
+      },
+      orderBy: { sortOrder: "asc" },
+    });
+    if (!rows.length) return seedPackages.map(cloneSeedPackage);
+    return rows.map(mapTourPackage);
+  } catch {
+    return seedPackages.map(cloneSeedPackage);
+  }
+}
+
+export async function getPackageBySlug(slug: string): Promise<TourPackage | null> {
+  if (!hasDatabaseUrl()) {
+    const pkg = seedPackages.find((item) => item.slug === slug);
+    return pkg ? cloneSeedPackage(pkg) : null;
+  }
+
+  try {
+    const row = await prisma.tourPackage.findFirst({
+      where: { slug, published: true },
+      include: {
+        items: { orderBy: { sortOrder: "asc" } },
+        reviews: {
+          where: { approved: true },
+          orderBy: { createdAt: "desc" },
+          take: 80,
+        },
+      },
+    });
+    if (row) return mapTourPackage(row);
+    const fallback = seedPackages.find((item) => item.slug === slug);
+    return fallback ? cloneSeedPackage(fallback) : null;
+  } catch {
+    const fallback = seedPackages.find((item) => item.slug === slug);
+    return fallback ? cloneSeedPackage(fallback) : null;
   }
 }

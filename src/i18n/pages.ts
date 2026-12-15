@@ -53,6 +53,40 @@ export type PageCopy = {
     destination: string;
     includes: string;
   };
+  packagesPage: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    from: string;
+    elements: string;
+    customizeCta: string;
+    reviewsCount: string;
+    duration: string;
+    region: string;
+    fullPackage: string;
+    customizeTitle: string;
+    customizeHint: string;
+    carbonItem: string;
+    carbonUnit: string;
+    liveTotal: string;
+    selectedCount: string;
+    savedAmount: string;
+    carbonTitle: string;
+    carbonSaved: string;
+    reviewsTitle: string;
+    reviewsDescription: string;
+    averageRating: string;
+    noReviewsYet: string;
+    leaveReview: string;
+    yourName: string;
+    rating: string;
+    comment: string;
+    submitReview: string;
+    sending: string;
+    reviewSuccess: string;
+    reviewError: string;
+    reviewNeedsDb: string;
+  };
   contactPage: {
     eyebrow: string;
     title: string;
@@ -137,6 +171,7 @@ export type PageCopy = {
     overview: string;
     destinations: string;
     trips: string;
+    packages: string;
     accommodations: string;
     activities: string;
     transport: string;
@@ -223,6 +258,43 @@ const en: PageCopy = {
     duration: "Duration",
     destination: "Destination",
     includes: "Included experiences",
+  },
+  packagesPage: {
+    eyebrow: "Packages",
+    title: "Complete packages you can reshape",
+    description:
+      "Three regional eco packages — North (Tikjda / Djurdjura), East (El Kala), South (Ghardaïa). Remove any element and watch price and carbon update live.",
+    from: "From",
+    elements: "elements",
+    customizeCta: "Customize package",
+    reviewsCount: "{count} reviews",
+    duration: "Duration",
+    region: "Region",
+    fullPackage: "Full package",
+    customizeTitle: "Choose what stays in your package",
+    customizeHint:
+      "Uncheck any element you do not need. The total price and carbon estimate update automatically.",
+    carbonItem: "Carbon",
+    carbonUnit: "kg CO₂e",
+    liveTotal: "Your total",
+    selectedCount: "{count} elements selected",
+    savedAmount: "You removed {amount}",
+    carbonTitle: "Estimated carbon footprint",
+    carbonSaved: "{value} kg CO₂e avoided vs full package",
+    reviewsTitle: "Comments & ratings",
+    reviewsDescription:
+      "Share your view of this package and of the customization experience — useful for comparing the three regional offers.",
+    averageRating: "{rating} / 5 · {count} reviews",
+    noReviewsYet: "No reviews yet. Be the first to share your opinion.",
+    leaveReview: "Leave a review",
+    yourName: "Your name",
+    rating: "Rating",
+    comment: "Comment",
+    submitReview: "Publish review",
+    sending: "Sending…",
+    reviewSuccess: "Thank you. Your review is published.",
+    reviewError: "Could not save the review. Please try again.",
+    reviewNeedsDb: "Reviews need the live database connection. Try again later.",
   },
   contactPage: {
     eyebrow: "Contact",
@@ -316,6 +388,7 @@ const en: PageCopy = {
     overview: "Overview",
     destinations: "Destinations",
     trips: "Trips",
+    packages: "Packages",
     accommodations: "Accommodations",
     activities: "Activities",
     transport: "Transport",
@@ -402,6 +475,43 @@ const fr: PageCopy = {
     duration: "Durée",
     destination: "Destination",
     includes: "Expériences incluses",
+  },
+  packagesPage: {
+    eyebrow: "Forfaits",
+    title: "Des forfaits complets à personnaliser",
+    description:
+      "Trois forfaits régionaux — Nord (Tikjda / Djurdjura), Est (El Kala), Sud (Ghardaïa). Retirez un élément et voyez prix et carbone se mettre à jour.",
+    from: "À partir de",
+    elements: "éléments",
+    customizeCta: "Personnaliser le forfait",
+    reviewsCount: "{count} avis",
+    duration: "Durée",
+    region: "Région",
+    fullPackage: "Forfait complet",
+    customizeTitle: "Choisissez ce qui reste dans votre forfait",
+    customizeHint:
+      "Décochez tout élément dont vous n’avez pas besoin. Le total et l’empreinte carbone se mettent à jour automatiquement.",
+    carbonItem: "Carbone",
+    carbonUnit: "kg CO₂e",
+    liveTotal: "Votre total",
+    selectedCount: "{count} éléments sélectionnés",
+    savedAmount: "Vous avez retiré {amount}",
+    carbonTitle: "Empreinte carbone estimée",
+    carbonSaved: "{value} kg CO₂e évités vs forfait complet",
+    reviewsTitle: "Commentaires et notes",
+    reviewsDescription:
+      "Donnez votre avis sur ce forfait et sur l’expérience de personnalisation — utile pour comparer les trois offres régionales.",
+    averageRating: "{rating} / 5 · {count} avis",
+    noReviewsYet: "Pas encore d’avis. Soyez le premier à partager votre opinion.",
+    leaveReview: "Laisser un avis",
+    yourName: "Votre nom",
+    rating: "Note",
+    comment: "Commentaire",
+    submitReview: "Publier l’avis",
+    sending: "Envoi…",
+    reviewSuccess: "Merci. Votre avis est publié.",
+    reviewError: "Impossible d’enregistrer l’avis. Réessayez.",
+    reviewNeedsDb: "Les avis nécessitent la base de données en ligne. Réessayez plus tard.",
   },
   contactPage: {
     eyebrow: "Contact",
@@ -495,6 +605,7 @@ const fr: PageCopy = {
     overview: "Vue d'ensemble",
     destinations: "Destinations",
     trips: "Voyages",
+    packages: "Forfaits",
     accommodations: "Hébergements",
     activities: "Activités",
     transport: "Transport",
@@ -581,6 +692,43 @@ const ar: PageCopy = {
     duration: "المدة",
     destination: "الوجهة",
     includes: "التجارب المشمولة",
+  },
+  packagesPage: {
+    eyebrow: "الباقات",
+    title: "باقات متكاملة قابلة للتخصيص",
+    description:
+      "ثلاث باقات جهوية — الشمال (تيكجدة / جرجرة)، الشرق (القالة)، الجنوب (غرداية). أزل أي عنصر وشاهد السعر والبصمة الكربونية يتحدّثان فورًا.",
+    from: "ابتداءً من",
+    elements: "عناصر",
+    customizeCta: "خصّص الباقة",
+    reviewsCount: "{count} تقييمات",
+    duration: "المدة",
+    region: "الجهة",
+    fullPackage: "الباقة الكاملة",
+    customizeTitle: "اختر ما يبقى في باقتك",
+    customizeHint:
+      "أزل أي عنصر لا تحتاجه عبر مربعات الاختيار. يتحدّث السعر الإجمالي ومؤشر البصمة الكربونية تلقائيًا.",
+    carbonItem: "الكربون",
+    carbonUnit: "كغ مكافئ CO₂",
+    liveTotal: "الإجمالي",
+    selectedCount: "{count} عناصر مختارة",
+    savedAmount: "وفّرت {amount}",
+    carbonTitle: "البصمة الكربونية المقدّرة",
+    carbonSaved: "تجنّبت {value} كغ مكافئ CO₂ مقارنة بالباقة الكاملة",
+    reviewsTitle: "التعليقات والتقييم",
+    reviewsDescription:
+      "شارك رأيك في الباقة وفي تجربة التخصيص — لمقارنة تفاعل الزوار بين الباقات الثلاث.",
+    averageRating: "{rating} / 5 · {count} تقييمات",
+    noReviewsYet: "لا توجد تقييمات بعد. كن أول من يشارك رأيه.",
+    leaveReview: "اترك تقييمًا",
+    yourName: "اسمك",
+    rating: "التقييم",
+    comment: "التعليق",
+    submitReview: "نشر التقييم",
+    sending: "جارٍ الإرسال…",
+    reviewSuccess: "شكرًا لك. تم نشر تقييمك.",
+    reviewError: "تعذّر حفظ التقييم. حاول مرة أخرى.",
+    reviewNeedsDb: "التعليقات تحتاج اتصال قاعدة البيانات. حاول لاحقًا.",
   },
   contactPage: {
     eyebrow: "تواصل",
@@ -674,6 +822,7 @@ const ar: PageCopy = {
     overview: "نظرة عامة",
     destinations: "الوجهات",
     trips: "الرحلات",
+    packages: "الباقات",
     accommodations: "الإقامات",
     activities: "الأنشطة",
     transport: "النقل",

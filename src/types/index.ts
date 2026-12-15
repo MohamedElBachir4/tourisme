@@ -48,6 +48,7 @@ export type Dictionary = {
     about: string;
     destinations: string;
     trips: string;
+    packages: string;
     plan: string;
     carbon: string;
     contact: string;

@@ -43,6 +43,36 @@ export type AdminFormCopy = {
   langAr: string;
   confirmDelete: string;
   none: string;
+  region: string;
+  regionNorth: string;
+  regionEast: string;
+  regionSouth: string;
+  regionLabel: string;
+  distanceKm: string;
+  packageItems: string;
+  addPackageItem: string;
+  itemKind: string;
+  kindLodging: string;
+  kindTransport: string;
+  kindMeals: string;
+  kindGuide: string;
+  kindActivity: string;
+  carbonKg: string;
+  includedByDefault: string;
+  removable: string;
+  packageReviews: string;
+  deleteReview: string;
+  createPackage: string;
+  createDestination: string;
+  createTrip: string;
+  createAccommodation: string;
+  createActivity: string;
+  createTransport: string;
+  createEmissionFactor: string;
+  itemsCount: string;
+  emptyList: string;
+  editDetails: string;
+  close: string;
 };
 
 const en: AdminFormCopy = {
@@ -88,6 +118,36 @@ const en: AdminFormCopy = {
   langAr: "Arabic",
   confirmDelete: "Delete this item?",
   none: "None",
+  region: "Region",
+  regionNorth: "North",
+  regionEast: "East",
+  regionSouth: "South",
+  regionLabel: "Region label",
+  distanceKm: "Typical distance (km)",
+  packageItems: "Package elements",
+  addPackageItem: "Add element",
+  itemKind: "Element type",
+  kindLodging: "Eco lodging",
+  kindTransport: "Shared transport",
+  kindMeals: "Traditional meals",
+  kindGuide: "Local guide",
+  kindActivity: "Eco activity",
+  carbonKg: "Carbon (kg CO₂e)",
+  includedByDefault: "Included by default",
+  removable: "Visitor can remove",
+  packageReviews: "Visitor reviews",
+  deleteReview: "Delete review",
+  createPackage: "Create package",
+  createDestination: "Create destination",
+  createTrip: "Create trip",
+  createAccommodation: "Create accommodation",
+  createActivity: "Create activity",
+  createTransport: "Create transport",
+  createEmissionFactor: "Create emission factor",
+  itemsCount: "{count} items",
+  emptyList: "Nothing here yet. Create the first item.",
+  editDetails: "Edit details",
+  close: "Close",
 };
 
 const fr: AdminFormCopy = {
@@ -133,6 +193,36 @@ const fr: AdminFormCopy = {
   langAr: "Arabe",
   confirmDelete: "Supprimer cet élément ?",
   none: "Aucun",
+  region: "Région",
+  regionNorth: "Nord",
+  regionEast: "Est",
+  regionSouth: "Sud",
+  regionLabel: "Libellé de région",
+  distanceKm: "Distance typique (km)",
+  packageItems: "Éléments du forfait",
+  addPackageItem: "Ajouter un élément",
+  itemKind: "Type d’élément",
+  kindLodging: "Hébergement éco",
+  kindTransport: "Transport partagé",
+  kindMeals: "Repas traditionnels",
+  kindGuide: "Guide local",
+  kindActivity: "Activité éco",
+  carbonKg: "Carbone (kg CO₂e)",
+  includedByDefault: "Inclus par défaut",
+  removable: "Le visiteur peut retirer",
+  packageReviews: "Avis des visiteurs",
+  deleteReview: "Supprimer l’avis",
+  createPackage: "Créer un forfait",
+  createDestination: "Créer une destination",
+  createTrip: "Créer un voyage",
+  createAccommodation: "Créer un hébergement",
+  createActivity: "Créer une activité",
+  createTransport: "Créer un transport",
+  createEmissionFactor: "Créer un facteur d’émission",
+  itemsCount: "{count} éléments",
+  emptyList: "Rien ici pour l’instant. Créez le premier élément.",
+  editDetails: "Modifier les détails",
+  close: "Fermer",
 };
 
 const ar: AdminFormCopy = {
@@ -178,6 +268,36 @@ const ar: AdminFormCopy = {
   langAr: "العربية",
   confirmDelete: "هل تريد حذف هذا العنصر؟",
   none: "لا يوجد",
+  region: "الجهة",
+  regionNorth: "الشمال",
+  regionEast: "الشرق",
+  regionSouth: "الجنوب",
+  regionLabel: "تسمية الجهة",
+  distanceKm: "المسافة التقريبية (كم)",
+  packageItems: "عناصر الباقة",
+  addPackageItem: "إضافة عنصر",
+  itemKind: "نوع العنصر",
+  kindLodging: "إقامة بيئية",
+  kindTransport: "نقل مشترك",
+  kindMeals: "وجبات تقليدية",
+  kindGuide: "مرشد محلي",
+  kindActivity: "نشاط بيئي",
+  carbonKg: "الكربون (كغ مكافئ CO₂)",
+  includedByDefault: "مشمول افتراضيًا",
+  removable: "يمكن للزائر إزالته",
+  packageReviews: "تقييمات الزوار",
+  deleteReview: "حذف التقييم",
+  createPackage: "إنشاء باقة",
+  createDestination: "إنشاء وجهة",
+  createTrip: "إنشاء رحلة",
+  createAccommodation: "إنشاء إقامة",
+  createActivity: "إنشاء نشاط",
+  createTransport: "إنشاء وسيلة نقل",
+  createEmissionFactor: "إنشاء عامل انبعاث",
+  itemsCount: "{count} عناصر",
+  emptyList: "لا يوجد شيء بعد. أنشئ العنصر الأول.",
+  editDetails: "تعديل التفاصيل",
+  close: "إغلاق",
 };
 
 export const adminFormCopy: Record<Locale, AdminFormCopy> = { en, fr, ar };

@@ -21,6 +21,7 @@ export function Footer() {
     { href: "/about", label: t.nav.about },
     { href: "/destinations", label: t.nav.destinations },
     { href: "/trips", label: t.nav.trips },
+    { href: "/packages", label: t.nav.packages },
   ];
 
   const prepare = [

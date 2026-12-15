@@ -5,6 +5,8 @@ import {
   AccommodationType,
   BookingStatus,
   MessageStatus,
+  PackageItemKind,
+  PackageRegion,
 } from "@prisma/client";
 import { z } from "zod";
 import { auth } from "@/auth";
@@ -348,4 +350,135 @@ export async function updateMessageStatus(formData: FormData) {
   z.nativeEnum(MessageStatus).parse(status);
   await prisma.contactMessage.update({ where: { id }, data: { status } });
   revalidatePath("/admin/messages");
+}
+
+function revalidatePackages(slug?: string) {
+  revalidatePath("/admin/packages");
+  revalidatePath("/packages");
+  if (slug) revalidatePath(`/packages/${slug}`);
+}
+
+export async function upsertTourPackage(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id") || "");
+  const name = readLocalized(formData, "name");
+  const regionLabel = readLocalized(formData, "regionLabel");
+  const slug =
+    String(formData.get("slug") || "").trim() || slugify(name.en || name.fr || name.ar);
+  const region = String(formData.get("region") || "north") as PackageRegion;
+  const data = {
+    slug,
+    region,
+    regionLabel: asJson(regionLabel),
+    name: asJson(name),
+    description: asJson(readLocalized(formData, "description")),
+    longDescription: asJson(readLocalized(formData, "longDescription")),
+    durationDays: Number(formData.get("durationDays") || 1),
+    imageUrl: String(formData.get("imageUrl") || "").trim(),
+    distanceKm: Number(formData.get("distanceKm") || 0),
+    published: formData.get("published") === "on",
+    sortOrder: Number(formData.get("sortOrder") || 0),
+  };
+
+  z.object({
+    slug: z.string().min(1),
+    region: z.nativeEnum(PackageRegion),
+    regionLabel: localizedSchema(),
+    name: localizedSchema(),
+    description: localizedSchema(),
+    longDescription: localizedSchema(),
+    imageUrl: z.string().min(1),
+  }).parse({
+    ...data,
+    regionLabel,
+    name,
+    description: readLocalized(formData, "description"),
+    longDescription: readLocalized(formData, "longDescription"),
+  });
+
+  if (id) {
+    await prisma.tourPackage.update({ where: { id }, data });
+  } else {
+    await prisma.tourPackage.create({ data });
+  }
+  revalidatePackages(slug);
+}
+
+export async function deleteTourPackage(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id") || "");
+  const existing = await prisma.tourPackage.findUnique({
+    where: { id },
+    select: { slug: true },
+  });
+  await prisma.tourPackage.delete({ where: { id } });
+  revalidatePackages(existing?.slug);
+}
+
+export async function upsertPackageItem(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id") || "");
+  const packageId = String(formData.get("packageId") || "");
+  const name = readLocalized(formData, "name");
+  const code =
+    String(formData.get("code") || "").trim() || codeify(name.en || name.fr || name.ar);
+  const kind = String(formData.get("kind") || "activity") as PackageItemKind;
+  const data = {
+    packageId,
+    code,
+    kind,
+    name: asJson(name),
+    description: asJson(readLocalized(formData, "description")),
+    priceDzd: Number(formData.get("priceDzd") || 0),
+    carbonKg: Number(formData.get("carbonKg") || 0),
+    includedByDefault: formData.get("includedByDefault") === "on",
+    removable: formData.get("removable") === "on",
+    sortOrder: Number(formData.get("sortOrder") || 0),
+  };
+
+  z.object({
+    packageId: z.string().min(1),
+    code: z.string().min(1),
+    kind: z.nativeEnum(PackageItemKind),
+    name: localizedSchema(),
+    description: localizedSchema(),
+  }).parse({
+    ...data,
+    name,
+    description: readLocalized(formData, "description"),
+  });
+
+  if (id) {
+    await prisma.packageItem.update({ where: { id }, data });
+  } else {
+    await prisma.packageItem.create({ data });
+  }
+
+  const pkg = await prisma.tourPackage.findUnique({
+    where: { id: packageId },
+    select: { slug: true },
+  });
+  revalidatePackages(pkg?.slug);
+}
+
+export async function deletePackageItem(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id") || "");
+  const item = await prisma.packageItem.findUnique({
+    where: { id },
+    select: { package: { select: { slug: true } } },
+  });
+  await prisma.packageItem.delete({ where: { id } });
+  revalidatePackages(item?.package.slug);
+}
+
+export async function deletePackageReview(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id") || "");
+  const review = await prisma.packageReview.findUnique({
+    where: { id },
+    select: { package: { select: { slug: true } } },
+  });
+  await prisma.packageReview.delete({ where: { id } });
+  revalidatePackages(review?.package.slug);
 }

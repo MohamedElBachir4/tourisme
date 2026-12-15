@@ -1,5 +1,6 @@
 import { PrismaClient, AccommodationType } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import { seedPackages } from "../src/data/packages";
 import {
   seedAccommodations,
   seedActivities,
@@ -248,6 +249,72 @@ async function main() {
         active: true,
       },
     });
+  }
+
+  for (const pkg of seedPackages) {
+    await prisma.tourPackage.upsert({
+      where: { slug: pkg.slug },
+      update: {
+        region: pkg.region,
+        regionLabel: pkg.region_label,
+        name: pkg.name,
+        description: pkg.description,
+        longDescription: pkg.long_description,
+        durationDays: pkg.duration_days,
+        imageUrl: pkg.image_url,
+        distanceKm: pkg.distance_km,
+        published: pkg.published,
+        sortOrder: pkg.sort_order,
+      },
+      create: {
+        id: pkg.id,
+        slug: pkg.slug,
+        region: pkg.region,
+        regionLabel: pkg.region_label,
+        name: pkg.name,
+        description: pkg.description,
+        longDescription: pkg.long_description,
+        durationDays: pkg.duration_days,
+        imageUrl: pkg.image_url,
+        distanceKm: pkg.distance_km,
+        published: pkg.published,
+        sortOrder: pkg.sort_order,
+      },
+    });
+
+    for (const item of pkg.items) {
+      await prisma.packageItem.upsert({
+        where: {
+          packageId_code: {
+            packageId: pkg.id,
+            code: item.code,
+          },
+        },
+        update: {
+          kind: item.kind,
+          name: item.name,
+          description: item.description,
+          priceDzd: item.price_dzd,
+          carbonKg: item.carbon_kg,
+          includedByDefault: item.included_by_default,
+          removable: item.removable,
+          sortOrder: item.sort_order,
+        },
+        create: {
+          id: item.id,
+          packageId: pkg.id,
+          code: item.code,
+          kind: item.kind,
+          name: item.name,
+          description: item.description,
+          priceDzd: item.price_dzd,
+          carbonKg: item.carbon_kg,
+          includedByDefault: item.included_by_default,
+          removable: item.removable,
+          sortOrder: item.sort_order,
+        },
+      });
+    }
   }
 
   const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();

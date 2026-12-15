@@ -13,6 +13,7 @@ import {
   LogOut,
   Mail,
   MapPinned,
+  Package,
   Route,
   Ticket,
 } from "lucide-react";
@@ -26,6 +27,7 @@ const links = [
   { href: "/admin", key: "overview" as const, icon: LayoutDashboard },
   { href: "/admin/destinations", key: "destinations" as const, icon: MapPinned },
   { href: "/admin/trips", key: "trips" as const, icon: Route },
+  { href: "/admin/packages", key: "packages" as const, icon: Package },
   { href: "/admin/accommodations", key: "accommodations" as const, icon: BedDouble },
   { href: "/admin/activities", key: "activities" as const, icon: Activity },
   { href: "/admin/transport", key: "transport" as const, icon: Bus },

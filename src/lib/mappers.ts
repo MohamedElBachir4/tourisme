@@ -4,6 +4,9 @@ import type {
   Destination as PrismaDestination,
   DestinationImage as PrismaDestinationImage,
   EmissionFactor as PrismaEmissionFactor,
+  PackageItem as PrismaPackageItem,
+  PackageReview as PrismaPackageReview,
+  TourPackage as PrismaTourPackage,
   Transport as PrismaTransport,
   Trip as PrismaTrip,
 } from "@prisma/client";
@@ -14,6 +17,9 @@ import type {
   Destination,
   DestinationImage,
   EmissionFactorView,
+  PackageItem,
+  PackageReview,
+  TourPackage,
   TransportOption,
   Trip,
 } from "@/types/database";
@@ -126,5 +132,57 @@ export function mapEmissionFactor(item: PrismaEmissionFactor): EmissionFactorVie
     kg_per_km: Number(item.kgPerKm),
     active: item.active,
     sort_order: item.sortOrder,
+  };
+}
+
+export function mapPackageItem(item: PrismaPackageItem): PackageItem {
+  return {
+    id: item.id,
+    package_id: item.packageId,
+    code: item.code,
+    kind: item.kind,
+    name: asLocalized(item.name),
+    description: asLocalized(item.description),
+    price_dzd: Number(item.priceDzd),
+    carbon_kg: Number(item.carbonKg),
+    included_by_default: item.includedByDefault,
+    removable: item.removable,
+    sort_order: item.sortOrder,
+  };
+}
+
+export function mapPackageReview(review: PrismaPackageReview): PackageReview {
+  return {
+    id: review.id,
+    package_id: review.packageId,
+    author_name: review.authorName,
+    rating: review.rating,
+    comment: review.comment,
+    approved: review.approved,
+    created_at: review.createdAt.toISOString(),
+  };
+}
+
+export function mapTourPackage(
+  pkg: PrismaTourPackage & {
+    items?: PrismaPackageItem[];
+    reviews?: PrismaPackageReview[];
+  },
+): TourPackage {
+  return {
+    id: pkg.id,
+    slug: pkg.slug,
+    region: pkg.region,
+    region_label: asLocalized(pkg.regionLabel),
+    name: asLocalized(pkg.name),
+    description: asLocalized(pkg.description),
+    long_description: asLocalized(pkg.longDescription),
+    duration_days: pkg.durationDays,
+    image_url: pkg.imageUrl,
+    distance_km: Number(pkg.distanceKm),
+    published: pkg.published,
+    sort_order: pkg.sortOrder,
+    items: pkg.items?.map(mapPackageItem),
+    reviews: pkg.reviews?.map(mapPackageReview),
   };
 }
