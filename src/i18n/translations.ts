@@ -118,6 +118,17 @@ const en: Dictionary = {
       },
     },
   },
+  packages: {
+    eyebrow: "Customizable packages",
+    title: "Three regional eco packages",
+    description:
+      "North, East, and South — complete packages you can reshape. Keep what you need, remove the rest, and watch price and carbon update live.",
+    view: "View package",
+    customize: "Customize",
+    from: "From",
+    elements: "elements",
+    allCta: "Browse all packages",
+  },
   planner: {
     eyebrow: "Trip planner",
     title: "Your Journey, Your Way",
@@ -343,6 +354,17 @@ const fr: Dictionary = {
       },
     },
   },
+  packages: {
+    eyebrow: "Forfaits personnalisables",
+    title: "Trois forfaits éco régionaux",
+    description:
+      "Nord, Est et Sud — des forfaits complets à remodeler. Gardez l’essentiel, retirez le reste, et voyez prix et carbone se mettre à jour.",
+    view: "Voir le forfait",
+    customize: "Personnaliser",
+    from: "À partir de",
+    elements: "éléments",
+    allCta: "Voir tous les forfaits",
+  },
   planner: {
     eyebrow: "Planificateur",
     title: "Votre voyage, à votre façon",
@@ -565,6 +587,17 @@ const ar: Dictionary = {
         alt: "سلسلة جرجرة فوق السفوح الخضراء في منطقة القبائل.",
       },
     },
+  },
+  packages: {
+    eyebrow: "باقات قابلة للتخصيص",
+    title: "ثلاث باقات بيئية جهوية",
+    description:
+      "الشمال والشرق والجنوب — باقات متكاملة يمكنك إعادة تشكيلها. احتفظ بما تحتاجه، أزل الباقي، وشاهد السعر والبصمة الكربونية يتحدّثان فورًا.",
+    view: "عرض الباقة",
+    customize: "خصّص",
+    from: "ابتداءً من",
+    elements: "عناصر",
+    allCta: "تصفّح كل الباقات",
   },
   planner: {
     eyebrow: "مخطط الرحلة",

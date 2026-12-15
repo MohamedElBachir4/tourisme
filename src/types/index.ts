@@ -95,6 +95,16 @@ export type Dictionary = {
     days: string;
     items: Record<TripId, TripCopy>;
   };
+  packages: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    view: string;
+    customize: string;
+    from: string;
+    elements: string;
+    allCta: string;
+  };
   planner: {
     eyebrow: string;
     title: string;

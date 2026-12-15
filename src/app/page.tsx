@@ -1,5 +1,6 @@
 import { CarbonCalculatorSection } from "@/components/home/CarbonCalculatorSection";
 import { FeaturedDestinations } from "@/components/home/FeaturedDestinations";
+import { FeaturedPackages } from "@/components/home/FeaturedPackages";
 import { FeaturedTrips } from "@/components/home/FeaturedTrips";
 import { FinalCTA } from "@/components/home/FinalCTA";
 import { Hero } from "@/components/home/Hero";
@@ -13,6 +14,7 @@ export default function HomePage() {
       <Hero />
       <Introduction />
       <FeaturedDestinations />
+      <FeaturedPackages />
       <FeaturedTrips />
       <TripPlannerSection />
       <CarbonCalculatorSection />
